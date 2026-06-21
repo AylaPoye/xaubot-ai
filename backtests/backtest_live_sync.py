@@ -884,7 +884,7 @@ def main():
 
     # Fetch maximum historical data
     print("Fetching historical data...")
-    df = mt5.get_market_data(symbol="XAUUSD", timeframe="M15", count=50000)
+    df = mt5.get_market_data(symbol=config.symbol, timeframe="M15", count=50000)
 
     if len(df) == 0:
         print("ERROR: No data received")

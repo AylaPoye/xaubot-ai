@@ -88,6 +88,8 @@ nul
 data/bot_status.json
 data/signal_persistence.json
 data/model_metrics.json
+data/bot.lock
+data/*.parquet
 
 # Claude Code local settings
 .claude/

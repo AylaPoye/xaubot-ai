@@ -170,7 +170,7 @@ def train_xgboost_model(
             "target",
             train_window=500,
             test_window=50,
-            step=50,
+            step=500,
         )
         
         if results:
@@ -235,7 +235,7 @@ def main():
             connector,
             config.symbol,
             config.execution_timeframe,
-            bars=15000,  # Increased for better HMM regime separation
+            bars=50000,  # Increased for better HMM regime separation
         )
         
         # Prepare features

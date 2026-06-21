@@ -71,7 +71,7 @@ class SessionFilter:
                 start_hour=6, start_minute=0,  # Start after rollover (skip 04:00-06:00)
                 end_hour=13, end_minute=0,
                 volatility="low",
-                allow_trading=True,  # ENABLED - backtest shows $5,934 profit!
+                allow_trading=False, # DISABLED - low win rate & negative expectancy
                 position_size_multiplier=0.5,  # HALF lot size for safety
             ),
             TradingSession.TOKYO: SessionConfig(
@@ -79,7 +79,7 @@ class SessionFilter:
                 start_hour=7, start_minute=0,
                 end_hour=16, end_minute=0,
                 volatility="medium",
-                allow_trading=True,
+                allow_trading=False, # DISABLED - negative expectancy
                 position_size_multiplier=0.7,
             ),
             TradingSession.LONDON: SessionConfig(
@@ -87,7 +87,7 @@ class SessionFilter:
                 start_hour=15, start_minute=0,
                 end_hour=23, end_minute=59,
                 volatility="high",
-                allow_trading=True,
+                allow_trading=False, # DISABLED - main London session (handled by Golden Overlap)
                 position_size_multiplier=1.0,
             ),
             TradingSession.NEW_YORK: SessionConfig(
@@ -104,7 +104,7 @@ class SessionFilter:
                 start_hour=15, start_minute=0,
                 end_hour=16, end_minute=0,
                 volatility="high",
-                allow_trading=True,
+                allow_trading=False, # DISABLED - negative expectancy
                 position_size_multiplier=0.7,
             ),
             TradingSession.OVERLAP_LONDON_NY: SessionConfig(

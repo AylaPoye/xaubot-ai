@@ -483,6 +483,43 @@ class MarketRegimeDetector:
                 recommendation="TRADE",
             )
 
+        # Fast path if regime_name column is already pre-calculated (speeds up backtests)
+        if "regime_name" in df.columns:
+            latest = df.tail(1)
+            regime_name = latest["regime_name"].item()
+            regime = MarketRegime(regime_name) if regime_name else MarketRegime.MEDIUM_VOLATILITY
+            confidence = latest["regime_confidence"].item() or 0.5
+            
+            probabilities = {}
+            for idx in range(self.n_regimes):
+                r_name = self.regime_mapping.get(idx, MarketRegime.MEDIUM_VOLATILITY).value
+                probabilities[r_name] = 1.0 / self.n_regimes
+                
+            if "atr_percent" in df.columns:
+                volatility = df["atr_percent"].tail(1).item() or 0.0
+            else:
+                returns = (df["close"] / df["close"].shift(1) - 1).drop_nulls()
+                volatility = returns.tail(20).std() * 100 if len(returns) > 0 else 0.0
+                
+            regime = self._atr_fallback(df, regime)
+            
+            if regime == MarketRegime.LOW_VOLATILITY:
+                recommendation = "TRADE"
+            elif regime == MarketRegime.MEDIUM_VOLATILITY:
+                recommendation = "TRADE"
+            elif regime == MarketRegime.HIGH_VOLATILITY:
+                recommendation = "REDUCE"
+            else:
+                recommendation = "SLEEP"
+                
+            return RegimeState(
+                regime=regime,
+                confidence=confidence,
+                probabilities=probabilities,
+                volatility=volatility,
+                recommendation=recommendation
+            )
+
         df_pred = self.predict(df)
         latest = df_pred.tail(1)
 

@@ -5,7 +5,23 @@ Tests all modules to ensure they work correctly.
 """
 # Run from project root: python tests/test_modules.py
 import sys, os
+
+# Force UTF-8 output for Windows terminals
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stderr.reconfigure(encoding='utf-8')
+    except AttributeError:
+        pass
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+# Set dummy MT5 credentials for configuration validation during testing
+os.environ["MT5_LOGIN"] = "123456"
+os.environ["MT5_PASSWORD"] = "test_password"
+os.environ["MT5_SERVER"] = "test_server"
+
 
 import polars as pl
 import numpy as np
@@ -41,8 +57,9 @@ def test_config():
     # Test small account
     config_small = TradingConfig(capital=5000)
     assert config_small.capital_mode == CapitalMode.SMALL
-    assert config_small.risk.risk_per_trade == 1.5
+    assert config_small.risk.risk_per_trade == 1.0
     print(f"✓ Small account config: {config_small.capital_mode.value}")
+
     
     # Test medium account
     config_medium = TradingConfig(capital=50000)

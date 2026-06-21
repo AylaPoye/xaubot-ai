@@ -154,7 +154,7 @@ class TradingConfig:
     Automatically adjusts parameters based on capital mode.
     """
     # MT5 Connection
-    mt5_login: int = field(default_factory=lambda: int(os.getenv("MT5_LOGIN", "0")))
+    mt5_login: int = field(default_factory=lambda: int(os.getenv("MT5_LOGIN", "0")) if os.getenv("MT5_LOGIN", "0").isdigit() else 0)
     mt5_password: str = field(default_factory=lambda: os.getenv("MT5_PASSWORD", ""))
     mt5_server: str = field(default_factory=lambda: os.getenv("MT5_SERVER", ""))
     mt5_path: Optional[str] = field(default_factory=lambda: os.getenv("MT5_PATH"))
@@ -203,6 +203,10 @@ class TradingConfig:
         Validate that required environment variables are set.
         Raises ValueError if critical settings are missing.
         """
+        # Allow bypassing validation for simulations/tests/backtests
+        if os.getenv("BYPASS_MT5_VALIDATION", "0") == "1":
+            return
+
         missing = []
 
         # MT5 credentials validation

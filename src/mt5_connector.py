@@ -10,7 +10,7 @@ import polars as pl
 import numpy as np
 from typing import Optional, Dict, Any, List, Tuple
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 import time
 from loguru import logger
 
@@ -853,7 +853,7 @@ class MT5SimulationConnector(MT5Connector):
         tf_minutes = {"M1": 1, "M5": 5, "M15": 15, "M30": 30, "H1": 60, "H4": 240, "D1": 1440}
         minutes = tf_minutes.get(timeframe, 15)
         times = [
-            end_time - pd.Timedelta(minutes=minutes * (count - i - 1))
+            end_time - timedelta(minutes=minutes * (count - i - 1))
             for i in range(count)
         ]
         
